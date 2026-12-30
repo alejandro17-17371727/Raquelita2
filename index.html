@@ -635,7 +635,7 @@
     const lines = cart.map(it => `- Paquete ${it.name} ($${it.price})`).join("\n");
     const total = cart.reduce((s, it) => s + Number(it.price), 0);
     const msg = `¡Hola, Raquelita Eventos y Decoraciones! 🎉 Quiero cotizar el siguiente paquete para mi celebración:\n${lines}\nTotal estimado: $${total}\n\n¿Me ayudan con la fecha y el lugar? 💖`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
   });
 
   // General contact button
@@ -751,24 +751,6 @@
     });
   });
 
-  // Checkout animation, then WhatsApp opens
-  const checkout = document.getElementById("checkout");
-  checkout.addEventListener("click", e => {
-    if (checkout.disabled || checkout.dataset.busy) return;
-    e.stopImmediatePropagation();
-    checkout.dataset.busy = "1";
-    checkout.classList.add("loading");
-    checkout.innerHTML = '<span class="spinner"></span>Enviando su pedido…';
-    setTimeout(() => {
-      checkout.innerHTML = "Proceder con compra";
-      checkout.classList.remove("loading");
-      delete checkout.dataset.busy;
-      const lines = cart.map(it => `- Paquete ${it.name} ($${it.price})`).join("\n");
-      const total = cart.reduce((s, it) => s + Number(it.price), 0);
-      const msg = `Hola, quiero cotizar lo siguiente:\n${lines}\nTotal estimado: $${total}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    }, 1100);
-  }, true);
 </script>
 <script>
   // Parallax on the hero balloons as you scroll (only on the first screen)
